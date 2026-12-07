@@ -1,6 +1,6 @@
 services:
   sonarr-anime:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:develop
     container_name: sonarr-anime
     environment:
       - PUID=1000
@@ -16,7 +16,7 @@ services:
     networks: [proxy]
 
   sonarr-tv:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:develop
     container_name: sonarr-tv
     environment:
       - PUID=1000
