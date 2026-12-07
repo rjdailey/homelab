@@ -39,6 +39,28 @@ services:
       - /opt/appdata/plexautolanguages:/config
     restart: unless-stopped
 
+  silo:
+    image: ${SILO_OMNIBUS_IMAGE:-ghcr.io/silo-server/silo-server:latest}
+    container_name: silo
+    restart: unless-stopped
+    stop_grace_period: 2m
+    cap_add: [NET_ADMIN]
+    env_file: .env
+    environment:
+      PORT: "8080"
+      ENABLE_REDIS: ${ENABLE_REDIS:-true}
+    ports:
+      - "${PORT:-8090}:8080"
+    volumes:
+      - ${SILO_DATA_ROOT:-/opt/silo}/config:/config
+      - /mnt/nas/data/media:/mnt/media:ro
+      - ${SILO_DATA_ROOT:-/opt/silo}/transcode:/tmp/silo-transcode
+      - ${SILO_DATA_ROOT:-/opt/silo}/download-artifacts:/tmp/silo-download-artifacts
+    # Intel or AMD GPU: remove the "# " from the two lines below.
+    devices:
+      - /dev/dri:/dev/dri
+    networks: [proxy]
+
 networks:
   proxy:
     external: true
