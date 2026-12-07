@@ -67,6 +67,7 @@ services:
       - /opt/appdata/audiobookshelf:/config
       - /opt/appdata/audiobookshelf/metadata:/metadata
       - /mnt/nas/data/media/audiobooks:/audiobooks
+      - /mnt/nas/data/media/books:/books
       - /mnt/nas/data/media/podcasts:/podcasts
     environment:
       - TZ=America/Chicago
